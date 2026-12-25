@@ -9,7 +9,7 @@ class WikipediaRetriever
     /** @return array{title:string,url:string,text:string}|null null if nothing usable */
     public function retrieve(string $topic): ?array
     {
-        $url = 'https://en.wikipedia.org/w/api.php?' . http_build_query([
+        $url = 'https://' . $this->language($topic) . '.wikipedia.org/w/api.php?' . http_build_query([
             'action' => 'query',
             'format' => 'json',
             'generator' => 'search',   // search, then return the best page
@@ -48,5 +48,22 @@ class WikipediaRetriever
             'url' => $page['fullurl'],
             'text' => mb_substr($page['extract'], 0, self::MAX_CHARS),
         ];
+    }
+
+    /** Picks a Wikipedia from the topic's script. English is the default. */
+    private function language(string $topic): string
+    {
+        $scripts = [
+            'hi' => '\p{Devanagari}', 'bn' => '\p{Bengali}', 'ta' => '\p{Tamil}',
+            'te' => '\p{Telugu}', 'gu' => '\p{Gujarati}', 'kn' => '\p{Kannada}',
+            'ar' => '\p{Arabic}', 'ru' => '\p{Cyrillic}',
+            'ja' => '[\p{Hiragana}\p{Katakana}]', 'zh' => '\p{Han}',
+        ];
+        foreach ($scripts as $code => $pattern) {
+            if (preg_match("/$pattern/u", $topic)) {
+                return $code;
+            }
+        }
+        return 'en';
     }
 }

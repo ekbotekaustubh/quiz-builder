@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; max-width: 680px; margin: 0 auto; padding: 16px; }
+button, input { font: inherit; padding: 8px 12px; }
+fieldset { margin: 0 0 16px; }
+label { display: block; padding: 4px 0; }
+.correct { color: #15803d; font-weight: 600; }
+.wrong, .error { color: #b91c1c; }
